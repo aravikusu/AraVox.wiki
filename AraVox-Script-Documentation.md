@@ -13,7 +13,7 @@ Result: if $0 of the supplied data in this case was "whip":
 ```
 Somebody: I see that you are currently holding a whip.
 ```
-## Functions:
+## Functions
 
 ### `rand{...}`:
 A randomization function. Will pick one of the supplied options randomly.
