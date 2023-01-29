@@ -13,6 +13,21 @@ Result: if $0 of the supplied data in this case was "whip":
 ```
 Somebody: I see that you are currently holding a whip.
 ```
+
+## Shorthands
+Shorthands are keywords that AraVox will look for and replace with their assigned value.
+
+In the following example I have specified the keyword `%currency` to be switched to `souls`.
+
+Example:
+```
+You have acquired 200 %currency.
+```
+Result:
+```
+You have acquired 200 souls.
+```
+
 ## Functions
 
 ### `rand{...}`:
