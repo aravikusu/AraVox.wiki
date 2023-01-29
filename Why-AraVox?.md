@@ -15,7 +15,7 @@ On the "goodbye" should be random between two options: "See ya", "Later"
 
 These notes told me how to implement things... but I would always have to clean all this up and properly format it. This was fine... but it took too long. All the manual labor, not just for fixing things up, but also to adjust things when eventual changes came in.
 
-So I started thinking about how to improve this situation. There is an already existing (and fantastic) addon for Godot already: [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager). I first thought to use this addon due to its ease of use and easy to understand syntax. But it didn't fix my main problem: I'm the only one in Godot on my projects, so I still need to format and interpret my friends' intentions correctly. This is what I wanted away from. So with this, and possible because I thought it'd be a fun project, I created AraVox.
+So I started thinking about how to improve this situation. There is an already existing (and fantastic) addon for Godot already: [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager). I first thought to use this addon due to its ease of use and easy to understand syntax. But it didn't fix my main problem: I'm the only one in Godot on my projects, so I still need to format and interpret my friends' intentions correctly. This is what I wanted away from. So with this, and possibly because I thought it'd be a fun project, I created AraVox.
 
 AraVox has one goal: To ensure that a writer can fully write everything and let someone else just slap it into the game and have it appear as they intended. It does this by letting the writer make use of functions and variables while not having any real knowledge of the code.
 
