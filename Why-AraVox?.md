@@ -1,4 +1,4 @@
-AraVox was born to handle a specific use-case I often find myself in: starting projects with friends but the only one who can code or use Godot Engine (and has that interest to begin with) being me. Since I mostly create text-heavy games such as RPG's, it created a scenario where I wasn't necessarily in-charge of the world building or writing dialogue, and that meant a certain disconnect happened when my friends sent me notes for how they wanted a discussion to go.
+AraVox was born to handle a specific use-case I often find myself in: starting projects with friends but the only one who can code or use Godot Engine (and has that interest to begin with) being me. Since I mostly create text-heavy games such as RPG's, it created a scenario where I wasn't necessarily in-charge of the world building or writing dialogue, and that meant a certain disconnect happened when my friends sent me notes for how they wanted a conversation to go.
 
 I would get notes that would always have different formatting, sometimes just scatterbrained thoughts.
 
