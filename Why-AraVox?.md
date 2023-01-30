@@ -17,6 +17,6 @@ These notes told me how to implement things... but I would always have to clean 
 
 So I started thinking about how to improve this situation. There is an already existing (and fantastic) addon for Godot already: [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager). I first thought to use this addon due to its ease of use and easy to understand syntax. But it didn't fix my main problem: I'm the only one in Godot on my projects, so I still need to format and interpret my friends' intentions correctly. This is what I wanted away from. So with this, and possibly because I thought it'd be a fun project, I created AraVox.
 
-AraVox has one goal: To ensure that a writer can fully write everything and let someone else just slap it into the game and have it appear as they intended. It does this by letting the writer make use of functions and variables while not having any real knowledge of the code.
+AraVox has one goal: To ensure that a writer can fully write everything with the help of defined easy-to-use functions and data and then have the game generate it as the writer intended. While the syntax is different, the concept is not too dissimilar from [handlebars](https://github.com/handlebars-lang/handlebars.js).
 
 If you have this problem AraVox is for you. Otherwise you should probably just stick to Dialogue Manager.
