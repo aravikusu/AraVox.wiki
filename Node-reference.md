@@ -16,7 +16,7 @@ If you do not wish to have your `aravox_shorthands.tres` in your folder root, sp
 
 Example:
 ```
-/assets/dialogue/
+assets/dialogue/
 ```
 
 Again, see [AraVox Concepts](https://github.com/aravikusu/AraVox/wiki/AraVox-Concepts#shorthands) for more information regarding shorthands.
