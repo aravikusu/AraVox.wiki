@@ -5,7 +5,7 @@ The AraVox Script syntax is heavily inspired by [mustache](https://github.com/ja
 In order to invoke AraVox, you simply create a "mustache": `{{ }}`.
 
 ## Data
-Data is prefixed by $, using a syntax like: $#. The # being the index of the Data array that was sent in with the current script.
+Data is prefixed by $. Using a syntac like `$#`. The # being the index of the Data array that was sent in with the current script.
 
 Example:
 
