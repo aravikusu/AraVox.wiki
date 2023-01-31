@@ -1,6 +1,6 @@
 This page is strictly talking about the AraVox dialogue script. For info on how to invoke AraVox or use its nodes, check out those respective pages.
 
-The AraVox Script syntax is meant to be easily digestible for non-programmers so that they can focus on the writing itself and have zero headaches when it comes to the in-game implementation of their script.
+The AraVox Script syntax is heavily inspired by [mustache](https://github.com/janl/mustache.js) templates. Particularly, the [handlebars](https://github.com/handlebars-lang/handlebars.js) implementation.
 
 ## Data
 Data is referenced using the syntax: `$#`. The # being the index of the Data array that was sent in with the current script.
