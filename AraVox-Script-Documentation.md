@@ -1,5 +1,7 @@
 This page is strictly talking about the AraVox dialogue script. For info on how to invoke AraVox or use its nodes, check out those respective pages.
 
+The AraVox Script syntax is meant to be easily digestible for non-programmers so that they can focus on the writing itself and have zero headaches when it comes to the in-game implementation of their script.
+
 ## Data
 Data is referenced using the syntax: `$#`. The # being the index of the Data array that was sent in with the current script.
 
@@ -43,7 +45,7 @@ Result:
 Hi there!
 ```
 
-### `pl{value: int, option1: String, option2: String}`
+### `pl{value, option1, option2}`
 Pluralize. Checks the supplied `value` and picks the appropriate word.
 
 Example:
@@ -62,3 +64,16 @@ Result if $0 is 1:
 ```
 Somebody: I got 1 banana.
 ```
+
+### `if{value1, operator, value2}
+Checks if the condition is true or not. 
+
+Operator can be one of the following: `==`, `!=`, `>`, `<`. If the operator is not valid, an assertion error is thrown.
+As always, data can be used.
+
+Example:
+```
+if{$0|>|5}
+```
+
+Currently not implementing, and syntax is pending.
