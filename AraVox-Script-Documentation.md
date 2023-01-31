@@ -65,7 +65,7 @@ Result if $0 is 1:
 Somebody: I got 1 banana.
 ```
 
-### `if{value1, operator, value2}
+### `if{value1, operator, value2}`
 Checks if the condition is true or not. 
 
 Operator can be one of the following: `==`, `!=`, `>`, `<`. If the operator is not valid, an assertion error is thrown.
@@ -76,4 +76,4 @@ Example:
 if{$0|>|5}
 ```
 
-Currently not implementing, and syntax is pending.
+Currently not implemented, and syntax is pending.
