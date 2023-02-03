@@ -41,7 +41,7 @@ A randomization function. Will pick one of the supplied options randomly.
 Example: 
 
 ```
-Somebody: {{#rand "Hi there!" "Yo!"}}!
+Somebody: {{#rand Hi there!, Yo!}}
 ```
 Result: 
 ```
@@ -53,7 +53,7 @@ Pluralize. Checks the supplied `value` and picks the appropriate word.
 
 Example:
 ```
-Somebody: I got 2 {{#pl "2" "banana" "bananas"}.
+Somebody: I got 2 {{#pl 2, banana, bananas}.
 ```
 Result:
 ```
@@ -73,7 +73,7 @@ Will check if the statement is true or not. Its syntax differs a bit from normal
 
 Example:
 ```
-{{#if $0 ">" $1}}
+{{#if $0, >, $1}}
 Somebody: Seems like you have enough money.
 {{#else}}
 Somebody: Sorry, come back when you have more money.
