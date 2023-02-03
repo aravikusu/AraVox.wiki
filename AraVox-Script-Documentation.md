@@ -35,7 +35,7 @@ You have acquired 200 souls.
 ## Functions
 All functions are prefixed by `#`.
 
-### `#rand "options"`:
+### `#rand options`:
 A randomization function. Will pick one of the supplied options randomly.
 
 Example: 
@@ -48,7 +48,7 @@ Result:
 Hi there!
 ```
 
-### `#pl "value" "option1" "option2"`
+### `#pl value, option1, option2`
 Pluralize. Checks the supplied `value` and picks the appropriate word.
 
 Example:
@@ -68,7 +68,7 @@ Result if $0 is 1:
 Somebody: I got 1 banana.
 ```
 
-### `#if "value1" "operator" "value2"`
+### `#if value1, operator, value2`
 Will check if the statement is true or not. Its syntax differs a bit from normal functions.
 
 Example:
