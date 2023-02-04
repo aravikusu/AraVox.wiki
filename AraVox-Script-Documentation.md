@@ -90,6 +90,6 @@ There is actually a shorter way to write this function, because if you don't sup
 Somebody: Ah, so you have the item.
 {{/if}}
 ```
-In this case it will simply check if the value is true or false.
+In this case it will simply check if the value is true or false. The value must be a number.
 
 You don't need to have an {{#else}}.
