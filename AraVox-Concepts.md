@@ -22,4 +22,45 @@ Note that shorthands can be anything - they don't need to have a prefix. But I w
 AraVox will look for a `aravox_shorthands.tres` in your folder root. You can override this, however; see the [node reference](https://github.com/aravikusu/AraVox/wiki/Node-reference) for more.
 
 ## Choices and branches
-TODO
+Choices and branching dialogue trees are important in order to create fun and dynamic dialogue for your game. And as such, AraVox has support for it.
+
+Since I don't want you to jump between pages, let's use this script example:
+
+```
+Annoying Man: I have come to talk about your cars extended warranty.
+{{#choice Fine, Go away}}
+{{#branch}}
+Aravix: Ugh, fine. What is it?
+...
+{{/branch}}
+{{#branch}}
+Aravix: No. Go away.
+...
+{{/branch}}
+{{/choice}}
+```
+
+AraVox removes choices and branches from the main script, and returns them in a separate prop in the object that AraVox returns upon completed generation of the script.
+```
+{
+   "script": [...],
+   "choices": [...]
+}
+```
+The `choices` array contains choice objects. They looks like this:
+```
+{
+   "options": ["Fine", "Go away"],
+   "branches": [[]],
+   "appears_on": 5
+}
+```
+
+Every object in the `choices` array is a single `{{#choice}}` mustache from the script. The `appears_on` prop is the line of text that this choice appears on, according to the script.
+
+How you use these are up to you, but the `AraVoxTextbox` node does the following:
+
+- When it detects input, it checks if there is an option that `appears_on` this line. If it finds one, it throws up the `options` in the textbox's ChoiceBox.
+- When the user has selected a choice, it receives a `signal` as to which choice it was, and then checks the `branches` array for which path to take.
+
+Note about branches. AraVox will assume that option #1 means branch #1, and so on.
