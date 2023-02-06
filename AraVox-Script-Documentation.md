@@ -69,7 +69,7 @@ Somebody: I got 1 banana.
 ```
 
 ### `#if value1, operator, value2`
-Will check if the statement is true or not. Its syntax differs a bit from normal functions.
+Will check if the statement is true or not.
 
 Example:
 ```
@@ -93,3 +93,25 @@ Somebody: Ah, so you have the item.
 In this case it will simply check if the value is true or false. The value must be a number.
 
 You don't need to have an {{#else}}.
+
+### `#choice options`
+#choice is pretty unique both in how you use it and how AraVox interprets it. Let's take it step by step:
+```
+{{#choice Shop, Nothing}}
+{{/choice}}
+```
+In this example, I have specified that I want the options `Shop` and `Nothing`. Of course, just doing this means that AraVox will interpret a choice, but nothing will come of it. Introducing branches:
+
+```
+{{#choice Shop, Nothing}}
+{{#branch}}
+Aravix: I'd like to see your wares, please.
+{{/branch}}
+{{#branch}}
+Aravix: Sorry, nothing.
+{{/branch}}
+{{/choice}}
+```
+Since I have two choices, I have specified two branches. You don't necessarily need to have as many branches as you have choices. In fact, you don't need to have any branches at all.
+
+For more information regarding how to handle choices and branches outside of the script, check out the [choices and branches](https://github.com/aravikusu/AraVox/wiki/AraVox-Concepts#choices-and-branches) section on the AraVox Concepts page.
