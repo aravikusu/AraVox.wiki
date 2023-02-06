@@ -20,3 +20,6 @@ If I were to add an entry to my shorthands resource with the key `%currency` and
 Note that shorthands can be anything - they don't need to have a prefix. But I would recommend a prefix just to make them stand out in your dialogue scripts.
 
 AraVox will look for a `aravox_shorthands.tres` in your folder root. You can override this, however; see the [node reference](https://github.com/aravikusu/AraVox/wiki/Node-reference) for more.
+
+## Choices and branches
+TODO
