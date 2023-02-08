@@ -1,1 +1,0 @@
-This page is a text explanation of the included example in the `/example` folder of the plugin.
