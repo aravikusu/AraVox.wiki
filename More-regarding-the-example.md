@@ -1,6 +1,16 @@
-This page is a text explanation of the included example in the `/example` folder of the plugin.
+How you display and use the information that AraVox generates is up to you, but there is an included example usage to help. It is simple and only accounts for general use, but showcases a possible flow.
 
-- When it detects input, it checks if there is an option that `appears_on` this line. If it finds one, it throws up the `options` in the textbox's ChoiceBox.
-- When the user has selected a choice, it appends the branch that corresponds to that choice to the script.
+The included example has two nodes that are important to it: an AraVoxController, and a Textbox which is a MarginContainer.
 
-This example assumes that choice option #1 = branch #1, and so on. I wouldn't mind adding in so you can have more control over this, though.
+The TextBox has two exported variables: `name_label`, which is a RichTextLabel where we put the speaker's name, and `text_box_content`, where we put the actual message content.
+
+Upon finished generation of the script, AraVoxController emits the `script_generation_finished` signal. This signal also includes the dictionary that AraVox generated. This is connected to the MarginContainer called `TextBox`.
+
+On runtime, the following occurs:
+Example.gd's `_ready()` tells the AraVoxController to generate the script. Upon being generated, the signal `script_generation_finished` is emitted, which is received by the Textbox. It then assigns the script and choices to their respective variables, and calls `advance_line`.
+
+`advance_line` has most of the logic in it. it checks if we're currently in a branch, properly sets text to the `name_label` and `text_boxt_content_label`, and then calls `check_choices` to see if there are any choices on this line.
+
+`check_choices` simply checks if the current line and branch combo has a choice, and then fills the `ChoiceBox` node with `ChoiceLabels`.
+
+There are some input things, but I feel like those are relatively self-explanatory as to what they accomplish.
