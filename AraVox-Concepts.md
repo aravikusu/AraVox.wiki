@@ -52,11 +52,13 @@ The `choices` array contains choice objects. They looks like this:
 {
    "options": ["Fine", "Go away"],
    "branches": [[]],
-   "appears_on": 5
+   "appears_on": 5,
+   "appears_in_branch": -1
 }
 ```
 
-Every object in the `choices` array is a single `{{#choice}}` mustache from the script. The `appears_on` prop is the line of text that this choice appears on, according to the script.
+Every object in the `choices` array is a single `{{#choice}}` mustache from the script. The `appears_on` prop is the line of text that this choice appears on, according to the script. `appears_in_branch` is pretty self-explanatory: it indicates if it *appears in a branch*.
+Since a choice can have many branching paths, and some of them might have more choices within them, this is specifically here to make sure that you can easily control when to show your choices. By default it's -1, which means it isn't part of a branch at all.
 
 How you use these are up to you, but the `AraVoxTextbox` node does the following:
 
