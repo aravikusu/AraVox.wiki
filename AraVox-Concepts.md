@@ -13,7 +13,7 @@ a method of writing rapidly by substituting characters, abbreviations, or symbol
 
 This is also true in AraVox. However, in order to use Shorthands you must first set them up so AraVox knows that they exist.
 
-AraVox contains but one custom resource: `AraVoxShorthands`. It's a simple resource that simply contains one property: `shorthands`, which is a Dictionary. Since Godot does not allow typed Dictionaries it will allow any value, but AraVox will cast them as Strings.
+AraVox contains one custom resource: `AraVoxShorthands`. It's a simple resource that contains one property: `shorthands`, which is a Dictionary. Since Godot does not allow typed Dictionaries it will allow any value, but AraVox will cast them as Strings.
 
 If I were to add an entry to my shorthands resource with the key `%currency` and the value `souls` AraVox will replace any written instances of "%currency" with "souls".
 
