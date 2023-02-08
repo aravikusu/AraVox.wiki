@@ -65,4 +65,4 @@ How you use these are up to you, but the `AraVoxTextbox` node does the following
 - When it detects input, it checks if there is an option that `appears_on` this line. If it finds one, it throws up the `options` in the textbox's ChoiceBox.
 - When the user has selected a choice, it receives a `signal` as to which choice it was, and then checks the `branches` array for which path to take.
 
-Note about branches. AraVox will assume that option #1 means branch #1, and so on.
+A note regarding branches. Currently AraVox will assume that option #1 means branch #1, and so on. This means that if you have three choices, but only two branches for it, only the first two choices have will a branch attached.
