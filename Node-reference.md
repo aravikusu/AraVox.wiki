@@ -7,7 +7,7 @@ extends: Control
 - Functions: `generate`
 
 ### `dialogue_file`
-The actual script file itself. It only accepts `.txt` and `.ara`.
+The actual script file itself. It only accepts `.txt`.
 
 ### `dialogue_data`
 This is the array of values you want to supply to your script. For more info, see: [AraVox Concepts](https://github.com/aravikusu/AraVox/wiki/AraVox-Concepts#data).
