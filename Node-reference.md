@@ -25,15 +25,7 @@ Again, see [AraVox Concepts](https://github.com/aravikusu/AraVox/wiki/AraVox-Con
 ---
 AraVoxController's main purpose is to handle one specific script and the data specific to it. So you simply attach a AraVoxController to i.e, an NPC, or an object that should have dialogue.
 
-## AraVoxTextbox
-extends: MarginContainer
-
----
-AraVoxTextbox is meant to be a wrapper for your "dialogue UI"; it both displays and handles input for your text. The idea being that it acts as your main "dialogue UI". It contains a couple of exported values so you can make your UI look however you want while AraVoxTextBox handles the logic.
-
-TODO
-
 ## AraVox.gd
 - Functions: `generate(script: String, data: Array = [], shorthand_override: String = "") -> Array[String]`
 
-This is the autoloaded script that contains all the AraVox Script generation logic. There are more functions, but the only one of real interest is `generate` as it uses all the other functions to generate your script. If you do not want to use the controller and textbox combo and come up with your own implementation, you can just call `AraVox.generate` with the necessary props.
+This is the autoloaded script that contains all the AraVox Script generation logic. There are more functions, but the only one of real interest is `generate` as it uses all the other functions to generate your script.
