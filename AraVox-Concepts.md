@@ -13,7 +13,7 @@ a method of writing rapidly by substituting characters, abbreviations, or symbol
 
 This is also true in AraVox. However, in order to use Shorthands you must first set them up so AraVox knows that they exist.
 
-AraVox contains one custom resource: `AraVoxShorthands`. It's a simple resource that contains one property: `shorthands`, which is a Dictionary. Since Godot does not allow typed Dictionaries it will allow any value, but AraVox will cast them as Strings.
+AraVox contains a custom resource called `AraVoxShorthands`. It's a simple resource that contains one property: `shorthands`, which is a Dictionary. Since Godot does not allow typed Dictionaries it will allow any value, but AraVox will cast them as Strings.
 
 If I were to add an entry to my shorthands resource with the key `%currency` and the value `souls` AraVox will replace any written instances of "%currency" with "souls".
 
@@ -40,24 +40,11 @@ Aravix: No. Go away.
 {{/choice}}
 ```
 
-AraVox removes choices and branches from the main script, and returns them in a separate prop in the object that AraVox returns upon completed generation of the script.
-```
-{
-   "script": [...],
-   "choices": [...]
-}
-```
-The `choices` array contains choice objects. They looks like this:
-```
-{
-   "options": ["Fine", "Go away"],
-   "branches": [[]],
-   "appears_on": 5,
-   "appears_in_branch": -1
-}
-```
+AraVox removes choices and branches from the main script, and returns them as part of the `choices` prop on the AraVoxScript resource.
 
-Every object in the `choices` array is a single `{{#choice}}` mustache from the script. The `appears_on` prop is the line of text that this choice appears on, according to the script. `appears_in_branch` is pretty self-explanatory: it indicates if it *appears in a branch*.
+Every AraVoxChoice in the `choices` array is a single `{{#choice}}` mustache from the script. The `appears_on` prop is the line of text that this choice appears on, according to the script. `appears_in_branch` is pretty self-explanatory: it indicates if it *appears in a branch*.
 Since a choice can have many branching paths, and some of them might have more choices within them, this is specifically here to make sure that you can easily control when to show your choices. By default it's -1, which means it isn't part of a branch at all.
 
 How you use these are up to you, but you can always check the included example for ideas. You can read more about the example [here](https://github.com/aravikusu/AraVox/wiki/More-regarding-the-example).
+
+Do remember to look at the [node reference](https://github.com/aravikusu/AraVox/wiki/Node-reference) (or check the code itself) if this isn't making sense.
