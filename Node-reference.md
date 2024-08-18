@@ -26,6 +26,60 @@ Again, see [AraVox Concepts](https://github.com/aravikusu/AraVox/wiki/AraVox-Con
 AraVoxController's main purpose is to handle one specific script and the data specific to it. So you simply attach a AraVoxController to i.e, an NPC, or an object that should have dialogue.
 
 ## AraVox.gd
-- Functions: `generate(script: String, data: Array = [], shorthand_override: String = "") -> Array[String]`
+- Functions: `generate(script: String, data: Array = [], shorthand_override: String = "") -> AraVoxScript`
 
 This is the autoloaded script that contains all the AraVox Script generation logic. There are more functions, but the only one of real interest is `generate` as it uses all the other functions to generate your script.
+
+## AraVoxScript
+The resource which AraVox creates upon generating your script.
+
+```gdscript
+var _script: Array[String]
+var choices: Array[AraVoxChoice]
+```
+## AraVoxChoice
+The reosurces which contains all the related data for a given choice.
+```gdscript
+## The choices the player interacts with.
+var options: Array[String] = []
+## An Array that contains an Array of strings...
+## Godot doesn't have support for this typing.
+var branches: Array
+## The line where this choice actually appears on.
+var appears_on: int = 0
+## If it appears inside of an existing branch, this will be anything but -1.
+var appears_in_branch: int = -1
+```
+
+# Internal Resources
+The resources listed below are used internally by AraVox, and while you can use them AraVox itself doesn't include any of them in the generated AraVoxScript.
+
+## AraVoxBranch
+The Resource AraVox makes use of to figure out how to properly build your branches you include in your choices.
+```gdscript
+## The actual text in this branch.
+var branch: Array[String]
+## If the branch has any choices in it, they go here.
+var choices: Array[AraVoxChoice]
+```
+
+## AraVoxMustache
+How AraVox keeps track of the existing mustaches.
+```gdscript
+enum MustacheType {
+	FUNCTION = 0,
+	DATA = 1,
+	SHORTHAND = 2,
+	NONE = 99
+}
+
+## The choices the player interacts with.
+var type: MustacheType = MustacheType.NONE
+## The name of the Mustache. The name of the "function", essentially.
+var name: String = ""
+## All of the "variables" specified inside of the Mustache.
+var vars: Array[String] = []
+## The full, majestic 'stache in its entirety.
+var full_stache: String = ""
+
+```
