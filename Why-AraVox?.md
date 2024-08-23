@@ -19,4 +19,4 @@ So I started thinking about how to improve this situation. There is an already e
 
 AraVox has one goal: To ensure that a writer can fully write everything with the help of defined easy-to-use functions and data and then have the game generate it as the writer intended. While the syntax is different, the concept is not too dissimilar from [handlebars](https://github.com/handlebars-lang/handlebars.js).
 
-If you have this problem AraVox is for you. Otherwise you should probably just stick to Dialogue Manager.
+That being said, I might just be damaged from creating Mustache templates in my actual job.
