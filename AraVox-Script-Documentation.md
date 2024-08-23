@@ -134,4 +134,4 @@ Just like other functions, the properties you send in can be data. Just keep in 
 {{#action cool_function, $1}}
 ```
 
-You can read a bit more about how to setup Actions in the [actions](https://github.com/aravikusu/AraVox/wiki/AraVox-Concepts#choices-and-branches) section on the AraVox Concepts page.
+You can read a bit more about how to setup Actions in the [actions](https://github.com/aravikusu/AraVox/wiki/AraVox-Concepts#actions) section on the AraVox Concepts page.
