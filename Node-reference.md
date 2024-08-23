@@ -36,9 +36,10 @@ The resource which AraVox creates upon generating your script.
 ```gdscript
 var _script: Array[String]
 var choices: Array[AraVoxChoice]
+var actions: Array[AraVoxAction]
 ```
 ## AraVoxChoice
-The reosurces which contains all the related data for a given choice.
+The resources which contains all the related data for a given choice.
 ```gdscript
 ## The choices the player interacts with.
 var options: Array[String] = []
@@ -49,6 +50,20 @@ var branches: Array
 var appears_on: int = 0
 ## If it appears inside of an existing branch, this will be anything but -1.
 var appears_in_branch: int = -1
+```
+
+## AraVoxAction
+```gdscript
+## The actual function this action calls.
+var function: Callable
+## The function's properties, supplied by the script.
+var func_props: Array[String]
+## The line that will trigger this action.
+var fired_after: int
+## To let you know that we have in fact fired it already.
+var fired: bool = false
+
+func call_action() -> void:
 ```
 
 # Internal Resources
