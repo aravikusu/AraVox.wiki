@@ -4,121 +4,147 @@ The AraVox Script syntax is heavily inspired by [mustache](https://github.com/ja
 
 In order to invoke AraVox, you simply create a "mustache": `{{ }}`.
 
-## Data
-Data is prefixed by $. Using a syntac like `$#`. The # being the index of the Data array that was sent in with the current script.
+## Data `$`
+Data is prefixed by `$`. Using a syntax like `{{$data}}`. You first need to supply data to dialogue_data in AraVoxCursor. This is a dictionary.
 
-Example:
-
-```handlebars
-Somebody: I see that you are currently holding a {{$0}}.
+Example dialogue_data in AraVoxCursor:
+```json
+{
+    "level": 99
+}
 ```
 
-Result: if $0 of the supplied data in this case was "whip":
 ```handlebars
-Somebody: I see that you are currently holding a whip.
+You attained Runecrafting level {{$level}}!
+{{#if $level, ==, 99}}
+# stuff for level 99
+{{/if}}
 ```
+In the case above, the first line would print out: "You attained Runecrafting level 99!", and the if-function below would fire.
 
-## Shorthands
-Shorthands are keywords that AraVox will look for and replace with their assigned value.
+## Shorthands `%`
+Shorthands are keywords that AraVox will look for and replace with their assigned value. They are always prefixed by %. Just like data, you wrap them in a mustache: `{{%shorthand}}`
 
-In the following example I have specified the keyword `%currency` to be switched to `souls`.
+Example `shorthands` inside of an AraVoxConfig connected to AraVoxCursor:
+```json
+{
+    "main_character": "The Drink"
+}
+```
 
 Example:
 ```handlebars
-You have acquired 200 {{%currency}}.
+[%main_character] People call me {{%main_character}}.
 ```
 Result:
 ```handlebars
-You have acquired 200 souls.
+[The Drink] People call me The Drink.
+```
+
+## Speaker `[]`
+A lot of the time in your dialogue you will have people talking to eachother, and it's very likely you'll want to display a name. That brings us to the Speaker tag, which looks like : `[]`. 
+In order to use it, you do this:
+
+```handlebars
+[Aravix] I am the speaker of this line.
+```
+
+When AraVoxCursor gives you the next line to show, it will wrap it in a `AraVox.Line`, which cleanly gives you the speaker and the line they said in named props:
+
+```gdscript
+class Line:
+    speaker: String
+    line: String
+```
+
+Speaker tags support shorthands and data, too.
+```handlebars
+[%shorthand_speaker]
+[$data_speaker]
 ```
 
 ## Functions
-All functions are prefixed by `#`.
+AraVox comes with a handful of built-in functions that you can utilize in your scripts.
+All functions have to be wrapped in a mustache `{{}}`, prefixed by `#`: `{{#function_name}}`
 
-### `#rand options`:
-A randomization function. Will pick one of the supplied options randomly.
+### Random `#rand options`:
+A randomization function. Will pick one of the supplied option at random.
 
 Example: 
 
 ```handlebars
-Somebody: {{#rand Hi there!, Yo!}}
+[Strange Pumpkin] Give me the {{#rand pizza, french fries}}.
 ```
-Result: 
+Potential result: 
 ```handlebars
-Hi there!
+[Strange Pumpkin] Give me the french fries.
 ```
 
-### `#pl value, option1, option2`
-Pluralize. Checks the supplied `value` and picks the appropriate word.
+### Plural `#pl value, singular, plural`
+Checks the supplied value, then picks either the first parameter if the supplied value is 1, otherwise it picks the second.
 
 Example:
 ```handlebars
-Somebody: I got 2 {{#pl 2, banana, bananas}.
+[Aravix] I have {{$cat_amount}} {{#pl $cat_amount, cat, cats}.
 ```
 Result:
 ```handlebars
-Somebody: I got 2 bananas.
-```
-You can make use of data values here as well, such as:
-```handlebars
-Somebody: I got $0 {{pl$0|banana|bananas}}.
-```
-Result if $0 is 1:
-```handlebars
-Somebody: I got 1 banana.
+[Aravix] I have 1 cat.
 ```
 
-### `#if value1, operator, value2`
+### If-Else `#if value1, operator, value2`
 Will check if the statement is true or not.
 
 Example:
 ```handlebars
-{{#if $0, >, $1}}
-Somebody: Seems like you have enough money.
+{{#if $boxes_smashed, >, $box_target}}
+[Computer] Congratulations! You won this round.
 {{#else}}
-Somebody: Sorry, come back when you have more money.
+[Computer] Apologies, but you didn't beat the target in time. Would you like to try again?
 {{/if}}
 ```
-In this example, we check if data value $0 is greater than $1. If it is, we print the first message. Else, the second.
+
+In this example, we check if data value `$boxes_smashed` is greater than `$box_target`. If it is, we print the first message. Else, the second.
 
 The operator can be one of the following: `==`, `!=`, `>`, `<`. If the operator is not valid, an assertion error is thrown.
-As always, data can be used.
+As always, you can choose to use data or not.
 
 There is actually a shorter way to write this function, because if you don't supply an operator or value2, the following works:
 ```handlebars
-{{#if $0}}
-Somebody: Ah, so you have the item.
+{{#if $found_flute}}
+[Person that wants to wake up someone] Ah! You found the flute. Time to wake up the big guy blocking the bridge.
 {{/if}}
 ```
 In this case it will simply check if the value is true or false. The value must be a number.
 
-You don't need to have an {{#else}}.
+You don't need to have an `{{#else}}`.
 
-### `#choice options`
+### Choice (and branches) `#choice options`
 #choice is pretty unique both in how you use it and how AraVox interprets it. Let's take it step by step:
 ```handlebars
-{{#choice Shop, Nothing}}
+[Majima] Do you want this watermelon?
+{{#choice Absolutely, Hell no}}
 {{/choice}}
 ```
-In this example, I have specified that I want the options `Shop` and `Nothing`. Of course, just doing this means that AraVox will interpret a choice, but nothing will come of it. Introducing branches:
+In this example, I have specified that I want the options `Absolutely` and `Hell no`. Of course, just doing this means that AraVox will interpret a choice, but nothing will come of it. Introducing branches:
 
 ```handlebars
-{{#choice Shop, Nothing}}
+[Majima] Do you want this watermelon?
+{{#choice Absolutely, Hell no}}
 {{#branch}}
-Aravix: I'd like to see your wares, please.
+[Aravix] Absolutely! Hand it over!
 {{/branch}}
 {{#branch}}
-Aravix: Sorry, nothing.
+[Aravix] What? Hell no! Ew.
 {{/branch}}
 {{/choice}}
 ```
-Since I have two choices, I have specified two branches. You don't necessarily need to have as many branches as you have choices. In fact, you don't need to have any branches at all.
+Since I have two choices, I have specified two branches. You don't necessarily need to have as many branches as you have choices. In fact, you don't need to have any branches at all. AraVoxCursor will signal you to "make a choice" and then want an index back in its `choice()` function. Long as you know which choices should have branches, you can deal with them whichever way you want.
 
-For more information regarding how to handle choices and branches outside of the script, check out the [choices and branches](https://github.com/aravikusu/AraVox/wiki/AraVox-Concepts#choices-and-branches) section on the AraVox Concepts page.
+## Action `#action func_name, props`
+#action lets you call any random function you registered in AraVox.
 
-## #action func_name, props
-#action lets you call any random function you might have connected to your AraVoxConfig action.
-
+Building off of the last example.
 ```handlebars
 ...
 > Majima places a giant watermelon on the table.
@@ -126,12 +152,10 @@ For more information regarding how to handle choices and branches outside of the
 {{#action give_item, melon}}
 ...
 ```
-In this scenario, a scene plays out where you are given a melon by your friend. You most likely want to be able to add this item to your inventory easily, and as such this Action called the `give_item` function with the property "melon". The idea being that in my connected Actions resource, this was a real function that added the melon item to my inventory.
+In the example, we are on the branch if you said 'Absolutely'. You most likely want to be able to add this item to your inventory easily, and as such this Action called the `give_item` function with the property "melon". The idea being that I had previously called `AraVox.register_action()` with the name `give_item` and its corresponding function. If you try to call an action that you haven't registered it'll assert fail.
 
 Just like other functions, the properties you send in can be data. Just keep in mind that the first prop has to be the name of the function you're trying to call.
 
 ```handlebars
-{{#action cool_function, $1}}
+{{#action cool_function, $cool_data}}
 ```
-
-You can read a bit more about how to setup Actions in the [actions](https://github.com/aravikusu/AraVox/wiki/AraVox-Concepts#actions) section on the AraVox Concepts page.
