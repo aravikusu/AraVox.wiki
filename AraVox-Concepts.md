@@ -94,20 +94,22 @@ Choices and branching dialogue trees are important in order to create fun and dy
 Since I don't want you to jump between pages, let's use this script example:
 
 ```handlebars
-Annoying Man: I have come to talk about your cars extended warranty.
+[Annoying Man] I have come to talk about your cars extended warranty.
 {{#choice Fine, Go away}}
 {{#branch}}
-Aravix: Ugh, fine. What is it?
+[Aravix] Ugh, fine. What is it?
 ...
 {{/branch}}
 {{#branch}}
-Aravix: No. Go away.
+[Aravix] No. Go away.
 ...
 {{/branch}}
 {{/choice}}
 ```
 
-Every choice needs to have a branch. Other than that, there's not that much more to it, assuming that you are using the AraVoxCursor node. When it's time, AraVoxCursor will alert you that you have to do some manual intervention to handle the choice, and it will send you the choices through a signal so you can handle them, and later call the AraVoxCursor's `choice()` function with the index of your choice, and then continue the script.
+You don't need a choice for every branch, as the implementation is entirely up to you. When it's time to make a choice in the script, AraVoxCursor will signal you and give you your choices. After that it expects you to call the `choice()` function on AraVoxCursor with the index of the choice you made.
+
+Meaning, if you have 5 choices but only 3 branches, as long as you know where you want them to go, the amount of branches doesn't matter.
 
 ---
 
