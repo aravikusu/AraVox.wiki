@@ -26,7 +26,14 @@ Example when using data as a function parameter:
 {{/if}}
 ``` 
 
-If I have supplied the following Array with my script: `[15, "bananas", 13.5]` you will be able to access them in the script by writing `$0`, `$1`, `$2`. You are essentially just pointing at the indexes of the data Array.
+If I have supplied the following data Dictionary: 
+```json
+{
+    "cookies": 500,
+    "bought_milk": false,
+}
+```
+You will be able to access them in the script by writing `$cookies`, and `$bought_milk`.
 
 ## Shorthands (%)
 A shorthand is defined as: 
